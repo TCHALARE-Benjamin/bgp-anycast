@@ -151,8 +151,6 @@ while true; do
 done | tee logs/b0.log
 ```
 
-The probe runs every ~0.5 s and curl waits up to 1 s, so every number is accurate to about ±1 s. Raw logs live in `logs/`, and the numbers I quote are collected in [`docs/results.md`](docs/results.md).
-
 ## What I learned
 
 **1. A healthy BGP session does not mean a healthy service.**
