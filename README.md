@@ -131,22 +131,6 @@ What I expect, and what I checked: three Established sessions, three paths to th
 | B3 | The same service, **with the health check** | `docker exec -d clab-anycast-n1 /healthcheck.sh 65001` then kill httpd | The VIP is withdrawn, traffic moves to n2 |
 | B4 | A **silent failure** (packets vanish, link stays up) | `docker exec clab-anycast-n1 tc qdisc add dev eth1 root netem loss 100%` | The router waits for BGP timers to expire |
 
-## Results: how much faster?
-
-### Expected, from the settings (calculated, not measured)
-
-These bounds come straight from the timers I configured, so you can check the arithmetic. My measurements below should land at or under them.
-
-| What fails | Without the mechanism | With it | Gain |
-|------------|-----------------------|---------|------|
-| A service dies, BGP stays up (B2 → B3) | **never** recovers (black hole) | ≈ **2 s** (health check: 1 s sleep + up to 1 s wget timeout) | unbounded → 2 s |
-| Silent failure, default timers → lowered timers (B4) | up to **180 s** (hold timer) | up to **9 s** (3 s / 9 s) | **20× faster**, 95% less downtime |
-| Silent failure, default timers → BFD (B4, stretch) | up to **180 s** | ≈ **0.9 s** (3 × 300 ms intervals, check your FRR defaults) | **200× faster**, 99.5% less downtime |
-| A server dies: DNS failover → anycast + health check | up to **300 s** (example 300 s TTL) | ≈ **2 s** | **150× faster**, 99.3% less downtime |
-
-A link failure (B1) has no slower baseline in this lab: FRR drops the session as soon as the link goes down, so I expect about a second.
-
-**Illustration, with assumptions stated:** say a node fails 12 times a year. With DNS failover on a 300 s TTL that is 12 × 300 s = **60 minutes** of downtime a year (99.989% availability for that cause). With anycast and a ~2 s health check it is 12 × 2 s = **24 seconds** (99.99992%). Your assumptions will differ; the point is how much the recovery time matters.
 
 ### How I measured
 
