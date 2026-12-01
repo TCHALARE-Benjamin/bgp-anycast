@@ -210,6 +210,6 @@ bgp-anycast-lab/
 
 ---
 
-Built by **<Your Name>** · [LinkedIn](https://www.linkedin.com/in/<your-profile>) · [GitHub](https://github.com/<your-username>)
+Built by **TCHALARE Gnandi Bennjamin** ·
 
 If you spot a mistake or have a better way to do any of this, open an issue. I'm learning in public.
